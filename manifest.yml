@@ -1,0 +1,26 @@
+modules:
+  confluence:spaceSettings:
+    - key: page-history-search
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+      title: Page History Search for Confluence
+      route: page-history-search
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/app.tsx
+permissions:
+  scopes:
+    - read:space:confluence
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+  # Every srcplugins app is paid via Atlassian; triggers then need filter.appIsLicensed: true.
+  licensing:
+    enabled: true
