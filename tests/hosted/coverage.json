@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "id": "PH-01",
+      "behavior": "A member opens Search page history from a page's More actions menu and finds the versions with a phrase in the text or a past title, with the first and last summary, comments, snippets and links; later phrases search the versions already read",
+      "suite": "tests/hosted/page-history-search.features.spec.mjs",
+      "fixture": "A journaled page of six versions written by the administrator in the fixture space (phrase added in 2, split by formatting and twice in 3, removed in 4, in the title of 5); the member's saved session",
+      "assertion": "An administrator read lists versions 6 to 1; the dialog says Found in 3 versions, First appeared in version 2, Last present in version 5, Searched 6 versions; versions 5, 3 and 2 are listed in that order with the past title, the comment, the snippet counted twice and a link to version 3; one versions read for four searches; still on the page and no matches read as written",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/history.test.mjs", "tests/app.test.mjs"]
+    },
+    {
+      "id": "PH-02",
+      "behavior": "A user who may only view the space searches a page of 60 versions, read 50 at a time",
+      "suite": "tests/hosted/page-history-search.features.spec.mjs",
+      "fixture": "A journaled page of 60 versions with the phrase in versions 3 and 58; the restricted user's session (Viewer in the fixture space)",
+      "assertion": "An administrator read counts 60 versions; the dialog says First appeared in version 3, Last present in version 58, Searched 60 versions, lists 58 and 3, after two versions reads",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/scan.test.mjs"]
+    },
+    {
+      "id": "PH-03",
+      "behavior": "A page restricted to the administrator after the member opened the dialog is refused: the reads run as the viewer",
+      "suite": "tests/hosted/page-history-search.features.spec.mjs",
+      "fixture": "A journaled page of two versions; its read and edit restrictions set to the administrator alone, journaled, after the member opened the dialog",
+      "assertion": "The dialog shows the unavailable-page message, no version links and none of the page's text",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/scan.test.mjs", "tests/app.test.mjs"]
+    },
+    {
+      "id": "PH-04",
+      "behavior": "The owner of a personal space searches a page there",
+      "suite": "tests/hosted/page-history-search.features.spec.mjs",
+      "fixture": "A journaled page of three versions in the administrator's personal space; the administrator's session",
+      "assertion": "The dialog says First appeared in version 2, Still on the page, Searched 3 versions, and lists 3 and 2 with the comment",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/app.test.mjs"]
+    },
+    {
+      "id": "PH-05",
+      "behavior": "A member finds a date, a status label and a linked page's title, which Confluence keeps as settings rather than page text",
+      "suite": "tests/hosted/page-history-search.features.spec.mjs",
+      "fixture": "Two journaled pages in the fixture space: a linked page, and a page of three versions with a date, a status macro and (in version 1 only) a Turkish place name with capital dotted I before them and a link to the first page without link text",
+      "assertion": "An administrator read shows the date, the status macro and the link target stored as settings in version 1; the dialog finds the first date in version 1 only, 'lamp approved' in versions 2 and 1, the words before and after the status label and after the link in version 1 only, 'LAMP retired' still on the page from version 3, and the linked page's title in version 1 only",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/history.test.mjs"]
+    },
+    {
+      "id": "PH-06",
+      "behavior": "A user who may only view the space opens Search page history from the space overview's More actions menu and searches the space's home page",
+      "suite": "tests/hosted/page-history-search.features.spec.mjs",
+      "fixture": "The fixture space's home page, read only; the restricted user's session (Viewer in the fixture space)",
+      "assertion": "Searching the home page's title says Still on the page and Searched N versions, N the home page's version in an administrator read; every listed link opens the home page, the first its newest version",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/app.test.mjs"]
+    },
+    {
+      "id": "PH-07",
+      "behavior": "A member types phrases fast on a slow page, and each search uses the whole phrase the field shows: by Enter, then by Search with the first results on screen",
+      "suite": "tests/hosted/page-history-search.features.spec.mjs",
+      "fixture": "A journaled page of three versions in the fixture space, one phrase only in version 2 and another only in version 3; the member's saved session",
+      "assertion": "Each phrase, typed once with a 40 ms key delay and the page's CPU slowed 30 times and searched with no pause, is whole in the field, which keeps the focus after Enter; the results name the whole phrase and list version 2, then version 3 still on the page; one versions read for both searches",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/app.test.mjs"]
+    }
+  ]
+}

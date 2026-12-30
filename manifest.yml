@@ -1,23 +1,18 @@
 modules:
-  confluence:spaceSettings:
+  confluence:contentAction:
     - key: page-history-search
       resource: main
       render: native
-      resolver:
-        function: resolver
-      title: Page History Search for Confluence
-      route: page-history-search
-  function:
-    - key: resolver
-      handler: index.handler
+      title: Search page history
+      viewportSize: xlarge
 resources:
   - key: main
     path: src/app.tsx
 permissions:
   scopes:
-    - read:space:confluence
+    - read:page:confluence
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/3a4d077a-c798-433d-972d-03c8979d5a89
   runtime:
     name: nodejs24.x
     memoryMB: 256
