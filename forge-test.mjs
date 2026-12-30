@@ -12,7 +12,11 @@ export const product = 'confluence';
  * and its own marked fixtures. Name each shared fixture the journeys write (another app's space,
  * the administrator's personal space) so those runs take turns.
  */
-export const leaseUses = ['app:page-history-search', 'confluence:page-history-search-fixture'];
+export const leaseUses = [
+  'app:page-history-search',
+  'confluence:page-history-search-fixture',
+  'confluence:admin-personal-space',
+];
 
 const step = (name, command, env = {}, more = {}) => ({ name, command, env, ...more });
 const prerequisite = (name, command) => step(name, command, {}, { prerequisite: true });

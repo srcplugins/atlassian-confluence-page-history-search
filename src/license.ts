@@ -1,15 +1,12 @@
 import { licensed } from './shared/license.mjs';
-import { UserError } from './service';
 
-/** The invocation's app context as Forge reports it on the server; never anything a client sent. */
-export interface AppLicense {
-  environmentType?: unknown;
-  license?: unknown;
-}
+/**
+ * Whether the dialog may read anything. The app has no backend, so the license comes from the
+ * context Forge gives the dialog; without an active license it reads nothing (a paid app,
+ * Forge standards).
+ */
+export const mayRun = (context: { environmentType?: unknown; license?: unknown } | undefined) =>
+  licensed({ environmentType: context?.environmentType, license: context?.license });
 
-const unlicensedMessage =
+export const unlicensedMessage =
   'Page History Search for Confluence has no active subscription on this site. A site administrator can subscribe in Atlassian Administration.';
-
-export function requireLicense(app: AppLicense) {
-  if (!licensed(app)) throw new UserError(unlicensedMessage);
-}
